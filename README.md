@@ -71,7 +71,7 @@ git push origin v0.1.0
 The cards above the preview are the outputs. In each card:
 
 1. Choose the **screen** of the projector. *Window* opens a normal window, handy for testing.
-2. Switch it **ON**: the output opens fullscreen on that screen, borderless and without a cursor. Press **Esc** on the output to bring it back to a window.
+2. Switch it **ON**: the output opens fullscreen on that screen, borderless and without a cursor. Press **Esc** or **F** on the output to bring it back to a window, and **F** again to make it fullscreen.
 3. **Click the card** to edit that output. The preview, scene, shapes and mask in the panel always refer to the selected output.
 
 Each output has its own scene, media fit and shapes. Effects (speed, color, LFO, audio) are shared by all outputs.
@@ -86,7 +86,8 @@ Press **▶ GO SYNC** (or Space, or MIDI note 35). Every video moves to its firs
 
 | Key | Action |
 |---|---|
-| H / F | Show or hide the panel / fullscreen control window |
+| H | Show or hide the panel |
+| F *(in an output window)* | Switch that output between fullscreen and window, on the screen it is on |
 | 1–5 | Scene of the selected output |
 | Shift+1…8 | Layout (recalls the shapes of every output at once) |
 | Alt+1…8 | Effect preset |

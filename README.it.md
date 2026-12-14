@@ -71,7 +71,7 @@ git push origin v0.1.0
 Le card sopra l'anteprima sono le uscite. In ogni card:
 
 1. Scegli lo **schermo** del proiettore. *Finestra* apre una finestra normale, comoda per le prove.
-2. Accendi con **ON**: l'uscita si apre a tutto schermo su quel monitor, senza bordi e senza cursore. **Esc** sull'uscita la riporta in finestra.
+2. Accendi con **ON**: l'uscita si apre a tutto schermo su quel monitor, senza bordi e senza cursore. **Esc** o **F** sull'uscita la riportano in finestra, e **F** la rimette a tutto schermo.
 3. **Clicca la card** per modificare quell'uscita. Anteprima, scena, forme e maschera del pannello si riferiscono sempre all'uscita selezionata.
 
 Ogni uscita ha la sua scena, il suo adattamento dei media e le sue forme. Gli effetti (velocità, colore, LFO, audio) sono comuni a tutte le uscite.
@@ -86,7 +86,8 @@ Il **VSync** è spento di default, così più finestre a tutto schermo non si ra
 
 | Tasto | Azione |
 |---|---|
-| H / F | Mostra o nascondi il pannello / tutto schermo della finestra di controllo |
+| H | Mostra o nascondi il pannello |
+| F *(nella finestra di un'uscita)* | Porta quell'uscita da finestra a tutto schermo e viceversa, sul monitor dove si trova |
 | 1–5 | Scena dell'uscita selezionata |
 | Maiusc+1…8 | Layout (richiama insieme le forme di tutte le uscite) |
 | Alt+1…8 | Preset effetti |

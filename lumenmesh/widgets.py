@@ -119,7 +119,10 @@ class OutputWindow(QOpenGLWindow, _GLMixin):
         self.close()
 
     def keyPressEvent(self, e):
-        if e.key() == Qt.Key_Escape and self._full:
+        plain = not (e.modifiers() & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
+        if e.key() == Qt.Key_F and plain and not e.isAutoRepeat():
+            self.app.output_toggle_full(self.out)      # F: solo nelle finestre di uscita
+        elif e.key() == Qt.Key_Escape and self._full:
             self.app.output_windowed(self.out)
         else:
             self.key.emit(e)

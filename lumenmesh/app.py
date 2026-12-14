@@ -632,6 +632,18 @@ class Main(QMainWindow):
         self.set_output_screen(o, "")
         self.refresh_screens()
 
+    def output_toggle_full(self, o):
+        """Tasto F in una finestra di uscita: tutto schermo ↔ finestra, sul monitor dove si trova."""
+        w = self.windows.get(id(o))
+        if w is None:
+            return
+        if w._full:
+            self.output_windowed(o)
+        else:
+            scr = w.screen() or QGuiApplication.primaryScreen()
+            self.set_output_screen(o, scr.name())
+            self.refresh_screens()
+
     def open_window(self, o):
         w = self.windows.get(id(o))
         if w is None:
@@ -1148,8 +1160,6 @@ class Main(QMainWindow):
             self.panel.setVisible(not self.panel.isVisible())
             self.state.panel = self.panel.isVisible()
             self.dirty()
-        elif k == Qt.Key_F:
-            self.showNormal() if self.isFullScreen() else self.showFullScreen()
         elif k == Qt.Key_E:
             self.toggle_edit()
         elif k in (Qt.Key_Delete, Qt.Key_Backspace):
@@ -1176,7 +1186,7 @@ class Main(QMainWindow):
 
     def remember_window(self):
         st = self.state
-        st.win_mode = "full" if self.isFullScreen() else "max" if self.isMaximized() else "normal"
+        st.win_mode = "max" if (self.isMaximized() or self.isFullScreen()) else "normal"
         st.win_geom = bytes(self.saveGeometry().toBase64()).decode("ascii")
         st.panel = self.panel.isVisible()
 
@@ -1189,9 +1199,10 @@ class Main(QMainWindow):
                 self.restoreGeometry(QByteArray.fromBase64(st.win_geom.encode("ascii")))
             except Exception:
                 pass
-        if st.win_mode == "full":
-            self.showFullScreen()
-        elif st.win_mode == "max":
+        # la finestra di controllo non va più a tutto schermo: un vecchio stato "full" diventa ingrandita
+        if st.win_mode in ("full", "max") or self.isFullScreen():
+            if self.isFullScreen():
+                self.showNormal()
             self.showMaximized()
         else:
             self.show()
