@@ -5,7 +5,7 @@ import math
 
 import moderngl
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import (QColor, QCursor, QPainter, QPainterPath, QPen, QPolygonF,
+from PySide6.QtGui import (QColor, QCursor, QGuiApplication, QPainter, QPainterPath, QPen, QPolygonF,
                            QSurfaceFormat)
 from PySide6.QtOpenGL import QOpenGLWindow
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
@@ -95,17 +95,23 @@ class OutputWindow(QOpenGLWindow, _GLMixin):
     def paintGL(self):
         self._paint(self.out)
 
-    def place(self, screen):
-        """screen=None → finestra normale; altrimenti tutto schermo su quel monitor."""
+    def place(self, screen, home=None):
+        """Chiamata una sola volta, prima di mostrare la finestra.
+        screen=None → finestra normale (centrata su `home`); altrimenti tutto schermo su quel monitor.
+        Per cambiare modalità l'app crea una finestra nuova: su Windows cambiare i flag di una
+        finestra già mostrata (tutto schermo ↔ finestra) lascia cornice e posizione sbagliate."""
         self.setTitle(f"LumenMesh – {self.out.name}")
         if screen is None:
-            if self._full or not self.isVisible():
-                self.setFlags(Qt.Window)
-                self.showNormal()
-                self.resize(960, 540)
+            self.setFlags(Qt.Window)
             self._full = False
+            ref = home or QGuiApplication.primaryScreen()
+            area = ref.availableGeometry()
+            w, h = min(960, area.width() - 80), min(540, area.height() - 80)
+            self.setScreen(ref)
+            self.setGeometry(area.x() + (area.width() - w) // 2, area.y() + (area.height() - h) // 2, w, h)
             self.unsetCursor()
-            self.show()
+            self.showNormal()
+            self.requestActivate()
             return
         self.setFlags(Qt.Window | Qt.FramelessWindowHint)
         self.setScreen(screen)

@@ -2,6 +2,20 @@
 
 All notable changes to LumenMesh. Each release section is used as the text of the GitHub release.
 
+## [1.0.2] - 2026-12-14
+
+### 🇬🇧 English
+
+**Fixes**
+- **Output windows after F / Esc:** leaving fullscreen with F or Esc left the output borderless, stuck in the top-left corner and on top of the control window. Now it comes back as a normal window with its title bar, centered on the same screen, and can be moved and resized. Every switch between fullscreen and window opens a fresh, correctly configured window.
+- The status messages now mention both Esc and F.
+
+### 🇮🇹 Italiano
+
+**Correzioni**
+- **Finestre di uscita dopo F / Esc:** uscendo dal tutto schermo con F o Esc, l'uscita restava senza bordi, bloccata nell'angolo in alto a sinistra e sopra la finestra di controllo. Ora torna una finestra normale con la barra del titolo, centrata sullo stesso monitor, e si può spostare e ridimensionare. A ogni passaggio tra tutto schermo e finestra viene aperta una finestra nuova, configurata correttamente.
+- I messaggi di stato ora indicano sia Esc sia F.
+
 ## [1.0.1] - 2026-12-14
 
 ### 🇬🇧 English

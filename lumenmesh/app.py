@@ -618,18 +618,20 @@ class Main(QMainWindow):
         self.refresh_cards()
         self.select_output(o)
 
-    def set_output_screen(self, o, key):
+    def set_output_screen(self, o, key, home=None):
         o.screen = key
         if o.enabled:
-            self.open_window(o)
+            self.open_window(o, home)
         self.refresh_cards()
         if o is self.state.out:
             self.stage.set_aspect(self.aspect_of(o))
         self.dirty()
 
     def output_windowed(self, o):
-        o.screen = ""
-        self.set_output_screen(o, "")
+        """Esc/F su un'uscita a tutto schermo: torna in finestra sullo stesso monitor."""
+        w = self.windows.get(id(o))
+        home = w.screen() if w is not None else None
+        self.set_output_screen(o, "", home)
         self.refresh_screens()
 
     def output_toggle_full(self, o):
@@ -644,17 +646,22 @@ class Main(QMainWindow):
             self.set_output_screen(o, scr.name())
             self.refresh_screens()
 
-    def open_window(self, o):
-        w = self.windows.get(id(o))
-        if w is None:
-            w = OutputWindow(self, o)
-            w.closed_by_user.connect(self.window_closed)
-            w.key.connect(self.handle_key)
-            self.windows[id(o)] = w
+    def open_window(self, o, home=None):
+        """(Ri)apre la finestra dell'uscita. A ogni cambio di schermo o modalità viene creata
+        una finestra nuova, così cornice, posizione e dimensioni sono sempre quelle giuste."""
+        old = self.windows.get(id(o))
+        if home is None and old is not None:
+            home = old.screen()
+        if old is not None:
+            self.close_window(o)
+        w = OutputWindow(self, o)
+        w.closed_by_user.connect(self.window_closed)
+        w.key.connect(self.handle_key)
+        self.windows[id(o)] = w
         scr = self.screen_for(o)
         if o.screen and scr is None:
             self.status(self.T("st_noScreen", name=o.name), 6)
-        w.place(scr)
+        w.place(scr, home)
         if scr is not None and scr is self.screen():
             self.status(self.T("st_sameScreen", name=o.name), 8)
         elif scr is not None:

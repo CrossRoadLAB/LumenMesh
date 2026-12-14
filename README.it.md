@@ -63,8 +63,8 @@ Entrambi usano la stessa configurazione PyInstaller, `LumenMesh.spec`. Imposta `
 **Build automatiche:** il [workflow Build](.github/workflows/build.yml) compila Windows e macOS (Apple Silicon e Intel) a ogni push su `main`. I file si scaricano dagli *Artifacts* dell'esecuzione (lì GitHub li mette dentro uno zip). Se pubblichi un tag di versione, viene creata una release con il `.exe` e i due `.dmg` allegati direttamente:
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.2
+git push origin v1.0.2
 ```
 
 ## Come si usa
