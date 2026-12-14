@@ -63,8 +63,8 @@ Both scripts use the same PyInstaller configuration, `LumenMesh.spec`. Set `LUME
 **Automatic builds:** the [Build workflow](.github/workflows/build.yml) builds Windows and macOS (Apple Silicon and Intel) on every push to `main`. The files can be downloaded from the run's *Artifacts* (GitHub wraps each one in a zip there). Pushing a version tag publishes a release with the `.exe` and the two `.dmg` files attached directly:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
 ## Using it

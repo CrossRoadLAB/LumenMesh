@@ -79,6 +79,24 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the app version
+        run: |
+          APP=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' lumenmesh/__init__.py)
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$APP" != "$TAG" ]; then
+            echo "::error::Tag v$TAG does not match lumenmesh/__init__.py version $APP"
+            exit 1
+          fi
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="[$V]" '/^## /{p = index($0, v) > 0; next} p' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "LumenMesh $V" > notes.md; fi
+          cat notes.md
+
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -86,7 +104,8 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
+          name: LumenMesh ${{ github.ref_name }}
+          body_path: notes.md
           files: |
             dist/*.exe
             dist/*.dmg
-          generate_release_notes: true
