@@ -23,6 +23,11 @@ It uses the following third-party components, each under its own license.
 
 Optional, macOS/Linux MIDI only: mido (MIT), python-rtmidi (MIT).
 
-In the builds, PySide6/Qt and FFmpeg stay as separate, replaceable libraries
-(PyInstaller "onedir" mode), as the LGPL requires. This file, `LICENSE` and
-`licenses/` are copied into every build.
+`LICENSE`, this file and `licenses/` are embedded in every build and are part of
+the source repository.
+
+Qt (PySide6) and FFmpeg are used under the LGPL. The Windows build is a single
+self-extracting `.exe`: the libraries are unpacked as separate files at start-up,
+and the complete source of LumenMesh and its build configuration are public, so
+anyone can rebuild it against a different version of these libraries
+(`LUMEN_ONEDIR=1` produces a folder build where they can be swapped directly).

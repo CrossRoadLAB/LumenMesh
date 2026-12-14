@@ -34,11 +34,14 @@ Le versioni pronte sono nella [pagina Releases](../../releases/latest):
 
 | Sistema | File |
 |---|---|
-| Windows 10/11 (64 bit) | `LumenMesh-windows-x64.zip`: estrai e avvia `LumenMesh.exe` |
-| macOS 11+ Apple Silicon (M1–M4) | `LumenMesh-macos-apple-silicon.zip` |
-| macOS 11+ Intel | `LumenMesh-macos-intel.zip` |
+| Windows 10/11 (64 bit) | `LumenMesh-windows-x64.exe`: un solo file, niente da installare |
+| macOS 11+ Apple Silicon (M1–M4) | `LumenMesh-macos-apple-silicon.dmg` |
+| macOS 11+ Intel | `LumenMesh-macos-intel.dmg` |
 
-L'app per macOS non è notarizzata da Apple. La prima volta aprila dal Finder; se macOS la blocca, vai in **Impostazioni di Sistema › Privacy e sicurezza** e fai clic su **Apri comunque**. In alternativa esegui `xattr -dr com.apple.quarantine LumenMesh.app` nel Terminale.
+Tutto quello che serve all'app è dentro quel file. Le impostazioni sono salvate a parte (vedi *Struttura del progetto*), quindi puoi sostituire il file con una versione nuova senza perderle.
+
+- **Windows:** il `.exe` si scompatta a ogni avvio, quindi ci mette qualche secondo ad aprirsi (il logo compare subito). Windows SmartScreen può avvisare che l'editore è sconosciuto: fai clic su **Ulteriori informazioni › Esegui comunque**.
+- **macOS:** apri il `.dmg` e trascina **LumenMesh** in **Applicazioni**. L'app non è notarizzata da Apple: se la prima volta macOS la blocca, vai in **Impostazioni di Sistema › Privacy e sicurezza** e fai clic su **Apri comunque**, oppure esegui `xattr -dr com.apple.quarantine /Applications/LumenMesh.app` nel Terminale.
 
 ## Avvio dai sorgenti
 
@@ -52,12 +55,12 @@ Serve Python 3.10–3.13.
 
 | Sistema | Script | Risultato |
 |---|---|---|
-| Windows | `build_exe.bat` (prima avvia una volta `start.bat`) | `dist\LumenMesh\LumenMesh.exe` |
-| macOS | `build_mac.command` | `dist/LumenMesh.app` |
+| Windows | `build_exe.bat` (prima avvia una volta `start.bat`) | `dist\LumenMesh.exe` (file unico) |
+| macOS | `build_mac.command` | `dist/LumenMesh.app` e `dist/LumenMesh.dmg` |
 
-Entrambi usano la stessa configurazione PyInstaller, `LumenMesh.spec`. Se macOS dice che un file `.command` non si può aprire, esegui una volta `chmod +x *.command` nel Terminale.
+Entrambi usano la stessa configurazione PyInstaller, `LumenMesh.spec`. Imposta `LUMEN_ONEDIR=1` prima della build per avere una cartella invece del file unico (avvio più rapido, comodo per il debug). Se macOS dice che un file `.command` non si può aprire, esegui una volta `chmod +x *.command` nel Terminale.
 
-**Build automatiche:** il [workflow Build](.github/workflows/build.yml) compila Windows e macOS (Apple Silicon e Intel) a ogni push su `main`. Gli zip si scaricano dagli *Artifacts* dell'esecuzione. Se pubblichi un tag di versione, viene creata una release con i tre zip allegati:
+**Build automatiche:** il [workflow Build](.github/workflows/build.yml) compila Windows e macOS (Apple Silicon e Intel) a ogni push su `main`. I file si scaricano dagli *Artifacts* dell'esecuzione (lì GitHub li mette dentro uno zip). Se pubblichi un tag di versione, viene creata una release con il `.exe` e i due `.dmg` allegati direttamente:
 
 ```bash
 git tag v0.1.0

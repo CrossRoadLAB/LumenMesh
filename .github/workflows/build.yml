@@ -1,7 +1,8 @@
 name: Build
 
 # Builds LumenMesh for Windows and macOS on every push to main.
-# Pushing a tag like v0.1.0 also publishes a GitHub Release with the zips.
+# Windows: one single LumenMesh.exe · macOS: one .dmg with LumenMesh.app inside.
+# Pushing a tag like v0.1.0 also publishes a GitHub Release with those files.
 on:
   push:
     branches: [main]
@@ -53,19 +54,24 @@ jobs:
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Path dist/LumenMesh -DestinationPath LumenMesh-${{ matrix.name }}.zip
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item dist/LumenMesh.exe out/LumenMesh-${{ matrix.name }}.exe
 
       - name: Package (macOS)
         if: runner.os == 'macOS'
         run: |
           # ad-hoc signature: required on Apple Silicon, no Apple developer account needed
           codesign --force --deep --sign - dist/LumenMesh.app
-          ditto -c -k --keepParent dist/LumenMesh.app LumenMesh-${{ matrix.name }}.zip
+          mkdir -p dmg out
+          cp -R dist/LumenMesh.app dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname LumenMesh -srcfolder dmg -ov -format UDZO out/LumenMesh-${{ matrix.name }}.dmg
 
       - uses: actions/upload-artifact@v4
         with:
           name: LumenMesh-${{ matrix.name }}
-          path: LumenMesh-${{ matrix.name }}.zip
+          path: out/*
           retention-days: 30
 
   release:
@@ -80,5 +86,7 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
+          files: |
+            dist/*.exe
+            dist/*.dmg
           generate_release_notes: true

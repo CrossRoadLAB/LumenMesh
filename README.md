@@ -34,11 +34,14 @@ Ready-made builds are on the [Releases page](../../releases/latest):
 
 | System | File |
 |---|---|
-| Windows 10/11 (64-bit) | `LumenMesh-windows-x64.zip`: unzip and run `LumenMesh.exe` |
-| macOS 11+ Apple Silicon (M1–M4) | `LumenMesh-macos-apple-silicon.zip` |
-| macOS 11+ Intel | `LumenMesh-macos-intel.zip` |
+| Windows 10/11 (64-bit) | `LumenMesh-windows-x64.exe`: a single file, nothing to install |
+| macOS 11+ Apple Silicon (M1–M4) | `LumenMesh-macos-apple-silicon.dmg` |
+| macOS 11+ Intel | `LumenMesh-macos-intel.dmg` |
 
-The macOS app is not notarized by Apple. The first time, open it from Finder; if macOS blocks it, go to **System Settings › Privacy & Security** and click **Open Anyway**. Alternatively, run `xattr -dr com.apple.quarantine LumenMesh.app` in Terminal.
+Everything the app needs is inside that one file. Your settings are saved separately (see *Project layout*), so you can replace the file with a newer version without losing them.
+
+- **Windows:** the `.exe` unpacks itself at every start, so it takes a few seconds to open (the logo appears right away). Windows SmartScreen may warn about an unknown publisher: click **More info › Run anyway**.
+- **macOS:** open the `.dmg` and drag **LumenMesh** into **Applications**. The app is not notarized by Apple: if macOS blocks it the first time, go to **System Settings › Privacy & Security** and click **Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/LumenMesh.app` in Terminal.
 
 ## Run from source
 
@@ -52,12 +55,12 @@ Requires Python 3.10–3.13.
 
 | System | Script | Output |
 |---|---|---|
-| Windows | `build_exe.bat` (run `start.bat` once first) | `dist\LumenMesh\LumenMesh.exe` |
-| macOS | `build_mac.command` | `dist/LumenMesh.app` |
+| Windows | `build_exe.bat` (run `start.bat` once first) | `dist\LumenMesh.exe` (single file) |
+| macOS | `build_mac.command` | `dist/LumenMesh.app` and `dist/LumenMesh.dmg` |
 
-Both scripts use the same PyInstaller configuration, `LumenMesh.spec`. If macOS says a `.command` file can't be opened, run `chmod +x *.command` once in Terminal.
+Both scripts use the same PyInstaller configuration, `LumenMesh.spec`. Set `LUMEN_ONEDIR=1` before building to get a folder instead of a single file (faster start, handy for debugging). If macOS says a `.command` file can't be opened, run `chmod +x *.command` once in Terminal.
 
-**Automatic builds:** the [Build workflow](.github/workflows/build.yml) builds Windows and macOS (Apple Silicon and Intel) on every push to `main`. The zips can be downloaded from the run's *Artifacts*. Pushing a version tag publishes a release with the three zips attached:
+**Automatic builds:** the [Build workflow](.github/workflows/build.yml) builds Windows and macOS (Apple Silicon and Intel) on every push to `main`. The files can be downloaded from the run's *Artifacts* (GitHub wraps each one in a zip there). Pushing a version tag publishes a release with the `.exe` and the two `.dmg` files attached directly:
 
 ```bash
 git tag v0.1.0

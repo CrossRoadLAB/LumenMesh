@@ -1225,6 +1225,17 @@ class Main(QMainWindow):
         super().closeEvent(e)
 
 
+def close_native_splash():
+    """Chiude la schermata di avvio dell'exe a file unico (se c'è)."""
+    if "_PYI_SPLASH_IPC" not in os.environ:
+        return
+    try:
+        import pyi_splash
+        pyi_splash.close()
+    except Exception:
+        pass
+
+
 def main():
     state = State()
     first_run = not state.load()
@@ -1256,6 +1267,9 @@ def main():
         splash = QSplashScreen(pm, Qt.WindowStaysOnTopHint)
         splash.show()
         app.processEvents()
+        close_native_splash()   # la schermata dell'exe singolo lascia il posto a quella Qt
+    if splash is None:
+        close_native_splash()
     w = Main(state, first_run)
 
     def show():
