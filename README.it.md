@@ -20,6 +20,7 @@
 - **Più uscite video.** Fino a 6 uscite (per esempio 3 proiettori), ognuna sul proprio schermo e con contenuti propri. La finestra di un'uscita esiste solo quando l'uscita è accesa (**ON**).
 - **Sincronizzazione al frame.** Un unico orologio master pilota tutte le uscite. Lo stesso file su più uscite mostra sempre lo stesso frame; file diversi partono insieme e restano agganciati all'orologio.
 - **Projection mapping.** Rettangoli, triangoli ed ellissi con angoli liberi. Gli angoli vicini si agganciano e si uniscono, così tra le superfici mappate non restano righe nere. Ogni forma può avere la sua scena e può deformare il visual per adattarlo.
+- **Tre ingressi video.** IN 1, IN 2 e IN 3 contengono ognuno una tua clip e si possono mettere su qualsiasi uscita o dentro qualsiasi forma. Cambi la clip di un ingresso e cambia ovunque, sempre sincronizzata.
 - **Visual inclusi.** Cinque scene GLSL che reagiscono all'audio (Plasma, Tunnel, Anelli, Caleidoscopio, Flusso), più le tue foto e i tuoi video.
 - **Controllo dal vivo.** BPM letti dal microfono, LFO, 8 preset di effetti, 8 layout e MIDI (CC learn e note).
 - **8 lingue:** Italiano, English, Español, Français, Deutsch, Português, 日本語, 中文.
@@ -63,8 +64,8 @@ Entrambi usano la stessa configurazione PyInstaller, `LumenMesh.spec`. Imposta `
 **Build automatiche:** il [workflow Build](.github/workflows/build.yml) compila Windows e macOS (Apple Silicon e Intel) a ogni push su `main`. I file si scaricano dagli *Artifacts* dell'esecuzione (lì GitHub li mette dentro uno zip). Se pubblichi un tag di versione, viene creata una release con il `.exe` e i due `.dmg` allegati direttamente:
 
 ```bash
-git tag v1.0.2
-git push origin v1.0.2
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 ## Come si usa
@@ -79,6 +80,15 @@ Le card sopra l'anteprima sono le uscite. In ogni card:
 
 Ogni uscita ha la sua scena, il suo adattamento dei media e le sue forme. Gli effetti (velocità, colore, LFO, audio) sono comuni a tutte le uscite.
 
+### Ingressi video
+
+La sezione **Ingressi video** ha tre canali, **IN 1–3**. Assegna a ognuno una clip dal menu, oppure con **+** per caricare un file nuovo. Poi usa gli ingressi come sorgenti:
+
+- **Su un'uscita intera:** seleziona l'uscita e premi i pulsanti **IN 1–3** accanto alle scene (o i tasti 6–8).
+- **Dentro una forma:** seleziona la forma e scegli l'ingresso in *Scena della forma*.
+
+Lo stesso ingresso può stare su più uscite e forme insieme e lì mostra sempre lo stesso frame. Se cambi la sua clip, tutti i punti che lo usano si aggiornano. Tutti gli ingressi partono insieme con GO SYNC.
+
 ### Sincronizzazione
 
 Premi **▶ GO SYNC** (oppure Spazio o la nota MIDI 35). Ogni video si posiziona sul primo frame (pre-roll), poi tutte le uscite ripartono nello stesso istante, scene shader comprese. Se un decoder resta indietro, salta avanti all'orologio invece di accumulare ritardo.
@@ -92,6 +102,7 @@ Il **VSync** è spento di default, così più finestre a tutto schermo non si ra
 | H | Mostra o nascondi il pannello |
 | F *(nella finestra di un'uscita)* | Porta quell'uscita da finestra a tutto schermo e viceversa, sul monitor dove si trova |
 | 1–5 | Scena dell'uscita selezionata |
+| 6–8 | Ingresso video IN 1–3 sull'uscita selezionata |
 | Maiusc+1…8 | Layout (richiama insieme le forme di tutte le uscite) |
 | Alt+1…8 | Preset effetti |
 | Ctrl+1…6 | Seleziona un'uscita (⌘ su macOS) |
@@ -100,7 +111,7 @@ Il **VSync** è spento di default, così più finestre a tutto schermo non si ra
 
 Nell'editor trascini una forma o i suoi angoli. La rotella ridimensiona, Maiusc+rotella ruota, e tenendo Alt mentre trascini l'aggancio si disattiva.
 
-**MIDI:** clicca il nome di un cursore, poi muovi una manopola per assegnarla (CC learn). Note: 35 GO · 36–40 scene · 48–55 layout · 60+ media · 24+ seleziona l'uscita.
+**MIDI:** clicca il nome di un cursore, poi muovi una manopola per assegnarla (CC learn). Note: 35 GO · 36–40 scene · 41–43 ingressi · 48–55 layout · 60+ media · 24+ seleziona l'uscita.
 
 ### Maschere
 

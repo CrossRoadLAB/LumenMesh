@@ -170,6 +170,9 @@ class Renderer:
         return e[0]
 
     def _draw_source(self, sc, eng, lib, cover, w, h):
+        if sc < 0:                      # ingresso vuoto
+            self.ctx.clear(0, 0, 0)
+            return
         if sc >= MEDIA_BASE:
             src = lib.get(sc - MEDIA_BASE)
             frame, seq = src.snapshot() if src else (None, 0)

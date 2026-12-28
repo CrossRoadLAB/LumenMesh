@@ -2,6 +2,26 @@
 
 All notable changes to LumenMesh. Each release section is used as the text of the GitHub release.
 
+## [1.1.0] - 2026-12-28
+
+### 🇬🇧 English
+
+**New: video inputs IN 1, IN 2, IN 3**
+- Three input channels, each holding one of your clips. Put any input on a whole output or inside single shapes, and mix them freely: three different clips on three projectors, or all three on the same output in different shapes.
+- Change the clip of an input and it changes everywhere that input is used, without touching outputs or mapping. All clips stay in time with **GO SYNC**.
+- Pick a clip from the library or with the **+** button next to each input. An empty input shows black.
+- Keys **6–8** and MIDI notes **41–43** put IN 1–3 on the selected output; the shape menu lists the inputs too.
+- Exported masks keep the inputs assigned to shapes, so a mapping can be reused with different clips.
+
+### 🇮🇹 Italiano
+
+**Novità: ingressi video IN 1, IN 2, IN 3**
+- Tre canali di ingresso, ognuno con una delle tue clip. Metti un ingresso su un'uscita intera o dentro singole forme e combinali come vuoi: tre clip diverse su tre proiettori, oppure tutte e tre sulla stessa uscita in forme diverse.
+- Cambi la clip di un ingresso e cambia ovunque quell'ingresso è usato, senza toccare uscite o mapping. Tutte le clip restano a tempo con **GO SYNC**.
+- La clip si sceglie dalla libreria o con il pulsante **+** accanto a ogni ingresso. Un ingresso vuoto mostra nero.
+- I tasti **6–8** e le note MIDI **41–43** mettono IN 1–3 sull'uscita selezionata; anche il menu della forma elenca gli ingressi.
+- Le maschere esportate conservano gli ingressi assegnati alle forme, così un mapping si riusa con clip diverse.
+
 ## [1.0.2] - 2026-12-14
 
 ### 🇬🇧 English

@@ -21,7 +21,7 @@ from . import __version__, i18n
 from .engine import Engine
 from .media import Library, Transport
 from .midi import MidiIn
-from .model import (MAX_OUTPUTS, MEDIA_BASE, NSCENES, NSLOTS, PARAMS, Output, State,
+from .model import (INPUT_BASE, MAX_OUTPUTS, MEDIA_BASE, NINPUTS, NSCENES, NSLOTS, PARAMS, Output, State,
                     export_mask, import_mask, make_shape, outline)
 from .widgets import ClickLabel, OutputCard, OutputWindow, PreviewGL, StageHost, setp
 
@@ -224,6 +224,13 @@ class Main(QMainWindow):
             b = self._btn(cb=lambda _=False, i=i: self.set_scene(i))
             self.scene_btns.append(b)
             g.addWidget(b, i // 2, i % 2)
+        self.input_btns = []
+        for i in range(NINPUTS):
+            b = self._btn(cb=lambda _=False, i=i: self.set_scene(INPUT_BASE + i), obj="inbtn")
+            b.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Fixed)
+            self.input_btns.append(b)
+            k = NSCENES + i
+            g.addWidget(b, k // 2, k % 2)
         P.addLayout(g)
         r = QHBoxLayout()
         lf = QLabel()
@@ -264,6 +271,31 @@ class Main(QMainWindow):
         P.addLayout(r)
         self.lfo_r = self._plain_slider("lfoSpd", 0.05, 2.0, self.state.lfo_rate, "lfo_rate", P, unit=" Hz")
         self.lfo_d = self._plain_slider("lfoDep", 0.0, 1.0, self.state.lfo_depth, "lfo_depth", P)
+
+        # ingressi video
+        P.addSpacing(6)
+        P.addWidget(self._hdr("vinL"))
+        self.input_combos = []
+        self.input_add = []
+        for i in range(NINPUTS):
+            row = QHBoxLayout()
+            row.setSpacing(6)
+            lab = QLabel(f"IN {i + 1}")
+            lab.setObjectName("inlab")
+            lab.setFixedWidth(40)
+            cb = QComboBox()
+            cb.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            cb.setMinimumContentsLength(10)
+            cb.activated.connect(lambda _j, i=i: self.set_input(i, self.input_combos[i].currentData()))
+            add = self._btn(text="+", cb=lambda _=False, i=i: self.pick_input_file(i))
+            add.setFixedWidth(32)
+            row.addWidget(lab)
+            row.addWidget(cb, 1)
+            row.addWidget(add)
+            P.addLayout(row)
+            self.input_combos.append(cb)
+            self.input_add.append(add)
+        P.addWidget(self._hint("vinHint"))
 
         # media
         P.addSpacing(6)
@@ -434,6 +466,8 @@ class Main(QMainWindow):
         names = i18n.scenes(self.state.lang)
         for i, b in enumerate(self.scene_btns):
             b.setText(f"{i + 1} {names[i]}")
+        if hasattr(self, "input_btns"):
+            self.refresh_inputs()
         self.fit_combo.blockSignals(True)
         self.fit_combo.clear()
         self.fit_combo.addItems([self.T("mFitC"), self.T("mFitI")])
@@ -481,6 +515,8 @@ class Main(QMainWindow):
         cur = o.scene
         for i, b in enumerate(self.scene_btns):
             setp(b, active="true" if cur == i else "false")
+        for i, b in enumerate(self.input_btns):
+            setp(b, active="true" if cur == INPUT_BASE + i else "false")
         self.fit_combo.blockSignals(True)
         self.fit_combo.setCurrentIndex(1 if o.fit == "contain" else 0)
         self.fit_combo.blockSignals(False)
@@ -708,6 +744,7 @@ class Main(QMainWindow):
 
     def add_files(self, paths):
         n = 0
+        new_ids = []
         for p in paths:
             k = Library.kind_of(p)
             if not k:
@@ -719,10 +756,12 @@ class Main(QMainWindow):
                 self.lib.remove(mid)
                 continue
             self.state.media.append({"id": mid, "path": p, "name": os.path.basename(p), "type": k})
+            new_ids.append(mid)
             n += 1
         self.render_media()
         self.status(self.T("st_added", n=n) if n else self.T("st_noValid"), 6)
         self.dirty()
+        return new_ids
 
     def del_media(self, mid):
         self.lib.remove(mid)
@@ -730,9 +769,54 @@ class Main(QMainWindow):
         for o in self.state.outputs:
             if o.scene == MEDIA_BASE + mid:
                 o.scene = 0
+        for x in self.state.inputs:
+            if x.get("media") == mid:
+                x["media"] = None
         self.render_media()
         self.sync_output_ui()
         self.dirty()
+
+    # ---------------------------------------------------------------- ingressi video
+    def input_label(self, i, short=False):
+        mid = self.state.input_media(i)
+        name = next((m["name"] for m in self.state.media if m["id"] == mid), None)
+        if name is None:
+            return f"IN {i + 1}"
+        if short and len(name) > 14:
+            name = name[:13] + "…"
+        return f"IN {i + 1} · {name}"
+
+    def refresh_inputs(self):
+        ok = [m for m in self.state.media if not m.get("missing")]
+        for i, cb in enumerate(self.input_combos):
+            cb.blockSignals(True)
+            cb.clear()
+            cb.addItem(self.T("vinEmpty"), None)
+            for m in ok:
+                cb.addItem(("▶ " if m["type"] == "v" else "▣ ") + m["name"], m["id"])
+            cb.setCurrentIndex(max(0, cb.findData(self.state.input_media(i))))
+            cb.blockSignals(False)
+            self.input_add[i].setToolTip(self.T("vinPick", inp=f"IN {i + 1}"))
+        for i, b in enumerate(self.input_btns):
+            b.setText(f"{NSCENES + i + 1} " + self.input_label(i, short=True))
+            b.setToolTip(self.input_label(i))
+
+    def set_input(self, i, mid):
+        self.state.inputs[i]["media"] = mid
+        self.refresh_inputs()
+        self.fill_shape_scenes()
+        name = next((m["name"] for m in self.state.media if m["id"] == mid), self.T("vinEmpty"))
+        self.status(self.T("st_vin", inp=f"IN {i + 1}", file=name), 4)
+        self.dirty()
+
+    def pick_input_file(self, i):
+        fs, _ = QFileDialog.getOpenFileNames(
+            self, self.T("vinPick", inp=f"IN {i + 1}"), "",
+            "Media (*.mp4 *.mov *.mkv *.avi *.webm *.m4v *.wmv *.mpg *.mpeg *.gif *.png *.jpg *.jpeg *.bmp *.webp *.tif *.tiff)")
+        if fs:
+            ids = self.add_files(fs[:1])
+            if ids:
+                self.set_input(i, ids[0])
 
     def render_media(self):
         while self.media_box.count():
@@ -760,6 +844,7 @@ class Main(QMainWindow):
             self.media_box.addWidget(row)
             self.media_btns[m["id"]] = b
         self.mark_media()
+        self.refresh_inputs()
         self.fill_shape_scenes()
 
     def mark_media(self):
@@ -819,6 +904,8 @@ class Main(QMainWindow):
         c.addItem(self.T("asOutput"), -1)
         for i, n in enumerate(i18n.scenes(self.state.lang)):
             c.addItem(f"{i + 1} {n}", i)
+        for i in range(NINPUTS):
+            c.addItem(self.input_label(i), INPUT_BASE + i)
         for m in self.state.media:
             if not m.get("missing"):
                 c.addItem(("▶ " if m["type"] == "v" else "▣ ") + m["name"], MEDIA_BASE + m["id"])
@@ -1040,6 +1127,8 @@ class Main(QMainWindow):
                 self.go()
             elif 36 <= d1 < 36 + NSCENES:
                 self.set_scene(d1 - 36)
+            elif 41 <= d1 < 41 + NINPUTS:
+                self.set_scene(INPUT_BASE + d1 - 41)
             elif 48 <= d1 < 56:
                 self.load_slot(d1 - 48)
             elif 60 <= d1 < 76:
@@ -1160,8 +1249,8 @@ class Main(QMainWindow):
             if d <= NSLOTS:
                 self.load_slot(d - 1)
             return True
-        if d and 1 <= d <= NSCENES and not mods & (Qt.ControlModifier | Qt.AltModifier | Qt.ShiftModifier):
-            self.set_scene(d - 1)
+        if d and 1 <= d <= NSCENES + NINPUTS and not mods & (Qt.ControlModifier | Qt.AltModifier | Qt.ShiftModifier):
+            self.set_scene(d - 1 if d <= NSCENES else INPUT_BASE + d - NSCENES - 1)
             return True
         if k == Qt.Key_H:
             self.panel.setVisible(not self.panel.isVisible())

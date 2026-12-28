@@ -7,7 +7,7 @@
   "Kaleidoskop",
   "Fluss"
  ],
- "sub1": "H Panel · F Vollbild (im Ausgang) · 1–5 Szenen · E Formen bearbeiten · Leertaste GO · Strg+1…6 Ausgang",
+ "sub1": "H Panel · F Vollbild (im Ausgang) · 1–5 Szenen · 6–8 Eingänge · E Formen bearbeiten · Leertaste GO · Strg+1…6 Ausgang",
  "go": "▶  GO SYNC",
  "arming": "●  PRE-ROLL…",
  "pause": "❚❚  Pause",
@@ -64,7 +64,7 @@
  "btnMidi": "MIDI aktivieren",
  "vsync": "VSync auf den Ausgängen",
  "vsyncHint": "Ohne VSync laufen alle Ausgänge mit voller Rate (empfohlen bei mehreren Projektoren). Gilt für Ausgänge, die nach der Änderung geöffnet werden.",
- "statHint": "Auf den Namen eines Reglers klicken und dann einen MIDI-Regler bewegen, um ihn zuzuweisen. MIDI-Noten: 35 GO · 36–40 Szenen · 48–55 Layouts · 60+ Medien · 24+ Ausgang wählen.",
+ "statHint": "Auf den Namen eines Reglers klicken und dann einen MIDI-Regler bewegen, um ihn zuzuweisen. MIDI-Noten: 35 GO · 36–40 Szenen · 41–43 Eingänge · 48–55 Layouts · 60+ Medien · 24+ Ausgang wählen.",
  "askRemove": "{name} und seine Formen entfernen?",
  "askReplace": "Formen von Layout {n} auf {name} durch die der Datei ersetzen?",
  "st_ready": "Bereit. Einen Ausgang einschalten (ON) und den Bildschirm des Projektors wählen.",
@@ -90,5 +90,10 @@
  "st_cc": "CC {n} zugewiesen.",
  "st_vsync": "VSync-Einstellung gespeichert: Ausgänge aus- und wieder einschalten, um sie anzuwenden.",
  "st_arm": "Pre-Roll: alle Videos springen auf das erste Bild…",
- "st_go": "GO: alle Ausgänge sind gleichzeitig gestartet."
+ "st_go": "GO: alle Ausgänge sind gleichzeitig gestartet.",
+ "vinL": "Video-Eingänge (IN 1–3)",
+ "vinHint": "Jeder Eingang ist ein Clip, den du auf jeden Ausgang oder jede Form legen kannst (Tasten 6–8, MIDI-Noten 41–43). Ändere den Clip hier und er ändert sich überall, immer im Takt von GO SYNC.",
+ "vinEmpty": "— leer —",
+ "vinPick": "Datei für {inp} wählen…",
+ "st_vin": "{inp} → {file}"
 }

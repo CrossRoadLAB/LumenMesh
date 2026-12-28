@@ -7,7 +7,7 @@
   "Kaléidoscope",
   "Flux"
  ],
- "sub1": "H panneau · F plein écran (dans une sortie) · 1–5 scènes · E éditer les formes · Espace GO · Ctrl+1…6 sortie",
+ "sub1": "H panneau · F plein écran (dans une sortie) · 1–5 scènes · 6–8 entrées · E éditer les formes · Espace GO · Ctrl+1…6 sortie",
  "go": "▶  GO SYNC",
  "arming": "●  PRE-ROLL…",
  "pause": "❚❚  Pause",
@@ -64,7 +64,7 @@
  "btnMidi": "Activer le MIDI",
  "vsync": "VSync sur les sorties",
  "vsyncHint": "Sans VSync toutes les sorties tournent à plein régime (conseillé avec plusieurs projecteurs). S'applique aux sorties ouvertes après le changement.",
- "statHint": "Cliquez sur le nom d'un curseur, puis tournez un bouton MIDI pour l'assigner. Notes MIDI : 35 GO · 36–40 scènes · 48–55 layouts · 60+ médias · 24+ sélection de sortie.",
+ "statHint": "Cliquez sur le nom d'un curseur, puis tournez un bouton MIDI pour l'assigner. Notes MIDI : 35 GO · 36–40 scènes · 41–43 entrées · 48–55 layouts · 60+ médias · 24+ sélection de sortie.",
  "askRemove": "Supprimer {name} et ses formes ?",
  "askReplace": "Remplacer les formes du layout {n} de {name} par celles du fichier ?",
  "st_ready": "Prêt. Allumez une sortie (ON) et choisissez l'écran du projecteur.",
@@ -90,5 +90,10 @@
  "st_cc": "Assigné au CC {n}.",
  "st_vsync": "Réglage VSync enregistré : éteignez et rallumez les sorties pour l'appliquer.",
  "st_arm": "Pre-roll : toutes les vidéos se placent sur la première image…",
- "st_go": "GO : toutes les sorties sont parties ensemble."
+ "st_go": "GO : toutes les sorties sont parties ensemble.",
+ "vinL": "Entrées vidéo (IN 1–3)",
+ "vinHint": "Chaque entrée est un clip que vous pouvez placer sur n'importe quelle sortie ou forme (touches 6–8, notes MIDI 41–43). Changez le clip ici et il change partout, toujours calé sur GO SYNC.",
+ "vinEmpty": "— vide —",
+ "vinPick": "Choisir un fichier pour {inp}…",
+ "st_vin": "{inp} → {file}"
 }

@@ -60,3 +60,6 @@ QScrollBar:vertical { width: 6px; background: transparent; margin: 4px 2px; }
 QScrollBar::handle:vertical { background: #262a3a; border-radius: 3px; min-height: 30px; }
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { height: 0; background: none; }
 QMessageBox QLabel { color: #e9e7f2; }
+
+#inlab { color: #ff5c93; font-weight: 700; }
+QPushButton#inbtn { text-align: left; padding-left: 10px; }

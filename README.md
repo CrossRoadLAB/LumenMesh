@@ -20,6 +20,7 @@
 - **Multiple video outputs.** Up to 6 outputs (for example 3 projectors), each on its own screen and with its own content. An output window exists only while its output is switched **ON**.
 - **Frame-accurate sync.** One master clock drives every output. The same file on several outputs always shows the same frame; different files start together and stay locked to the clock.
 - **Projection mapping.** Rectangles, triangles and ellipses with free corners. Nearby corners snap and merge, so mapped surfaces have no black seams. Each shape can show its own scene and can stretch the visual to fit.
+- **Three video inputs.** IN 1, IN 2 and IN 3 each hold one of your clips and can go on any output or inside any shape. Swap the clip of an input and it changes everywhere, still in sync.
 - **Built-in visuals.** Five audio-reactive GLSL scenes (Plasma, Tunnel, Rings, Kaleidoscope, Flow) plus your own photos and videos.
 - **Live control.** BPM detection from the microphone, an LFO, 8 effect presets, 8 layouts and MIDI (CC learn and notes).
 - **8 languages:** Italiano, English, Español, Français, Deutsch, Português, 日本語, 中文.
@@ -63,8 +64,8 @@ Both scripts use the same PyInstaller configuration, `LumenMesh.spec`. Set `LUME
 **Automatic builds:** the [Build workflow](.github/workflows/build.yml) builds Windows and macOS (Apple Silicon and Intel) on every push to `main`. The files can be downloaded from the run's *Artifacts* (GitHub wraps each one in a zip there). Pushing a version tag publishes a release with the `.exe` and the two `.dmg` files attached directly:
 
 ```bash
-git tag v1.0.2
-git push origin v1.0.2
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 ## Using it
@@ -79,6 +80,15 @@ The cards above the preview are the outputs. In each card:
 
 Each output has its own scene, media fit and shapes. Effects (speed, color, LFO, audio) are shared by all outputs.
 
+### Video inputs
+
+The **Video inputs** section has three channels, **IN 1–3**. Assign a clip to each one from the menu, or with **+** to load a new file. Then use the inputs as sources:
+
+- **On a whole output:** select the output and press the **IN 1–3** buttons next to the scenes (or keys 6–8).
+- **Inside a shape:** select the shape and choose the input in *Shape scene*.
+
+The same input can be on several outputs and shapes at once and always shows the same frame there. Change its clip and every place that uses it follows. All inputs start together with GO SYNC.
+
 ### Sync
 
 Press **▶ GO SYNC** (or Space, or MIDI note 35). Every video moves to its first frame (pre-roll), then all outputs restart at the same instant, shader scenes included. If a decoder falls behind, it jumps ahead to the clock instead of drifting.
@@ -92,6 +102,7 @@ Press **▶ GO SYNC** (or Space, or MIDI note 35). Every video moves to its firs
 | H | Show or hide the panel |
 | F *(in an output window)* | Switch that output between fullscreen and window, on the screen it is on |
 | 1–5 | Scene of the selected output |
+| 6–8 | Video input IN 1–3 on the selected output |
 | Shift+1…8 | Layout (recalls the shapes of every output at once) |
 | Alt+1…8 | Effect preset |
 | Ctrl+1…6 | Select an output (⌘ on macOS) |
@@ -100,7 +111,7 @@ Press **▶ GO SYNC** (or Space, or MIDI note 35). Every video moves to its firs
 
 In the editor, drag a shape or its corners. Mouse wheel scales, Shift+wheel rotates, and holding Alt while dragging disables snapping.
 
-**MIDI:** click a slider's name, then move a knob to assign it (CC learn). Notes: 35 GO · 36–40 scenes · 48–55 layouts · 60+ media · 24+ select output.
+**MIDI:** click a slider's name, then move a knob to assign it (CC learn). Notes: 35 GO · 36–40 scenes · 41–43 inputs · 48–55 layouts · 60+ media · 24+ select output.
 
 ### Masks
 

@@ -24,6 +24,9 @@ PARAMS = [
 NSLOTS = 8
 MAX_OUTPUTS = 6
 MEDIA_BASE = 1000          # scena >= 1000 → media con id (scena - 1000)
+INPUT_BASE = 900           # scena 900..902 → ingresso video IN 1..3 (punta a un media)
+NINPUTS = 3
+BLACK = -2                 # ingresso vuoto: nero
 LEGACY_W, LEGACY_H = 1280, 720
 
 VIDEO_EXT = {".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v", ".wmv", ".mpg", ".mpeg", ".gif", ".flv", ".ts"}
@@ -139,6 +142,7 @@ class State:
         self.win_mode = "normal"   # normal | max | full
         self.panel = True
         self.midi_map = {}            # CC → chiave parametro
+        self.inputs = [{"media": None} for _ in range(NINPUTS)]
         self.edit = True
 
     # -- comodità
@@ -152,8 +156,18 @@ class State:
     def set_shapes(self, shapes, o: Output | None = None):
         (o or self.out).layouts[self.active_layout] = shapes
 
+    def input_media(self, i):
+        """Id del media assegnato all'ingresso i, o None."""
+        mid = self.inputs[i].get("media") if 0 <= i < NINPUTS else None
+        if mid is not None and any(m["id"] == mid and not m.get("missing") for m in self.media):
+            return mid
+        return None
+
     def scene_of(self, o: Output, shape=None) -> int:
         v = shape["scene"] if shape is not None and shape.get("scene", -1) >= 0 else o.scene
+        if INPUT_BASE <= v < INPUT_BASE + NINPUTS:
+            mid = self.input_media(v - INPUT_BASE)
+            return BLACK if mid is None else MEDIA_BASE + mid
         if v >= MEDIA_BASE and not any(m["id"] == v - MEDIA_BASE for m in self.media):
             return 0
         if 0 <= v < NSCENES or v >= MEDIA_BASE:
@@ -193,6 +207,9 @@ class State:
             self.win_mode = d.get("win_mode") if d.get("win_mode") in ("normal", "max", "full") else "normal"
             self.panel = bool(d.get("panel", True))
             self.midi_map = {int(k): v for k, v in (d.get("midi_map") or {}).items()}
+            for i, x in enumerate((d.get("inputs") or [])[:NINPUTS]):
+                mid = x.get("media") if isinstance(x, dict) else None
+                self.inputs[i]["media"] = int(mid) if isinstance(mid, int) else None
         except Exception:
             return False
         return True
@@ -207,6 +224,7 @@ class State:
             "lang": self.lang, "snap": self.snap, "vsync": self.vsync,
             "win_geom": self.win_geom, "win_mode": self.win_mode, "panel": self.panel,
             "midi_map": {str(k): v for k, v in self.midi_map.items()},
+            "inputs": self.inputs,
         }
         tmp = self.path + ".tmp"
         try:
@@ -218,13 +236,18 @@ class State:
 
 
 # ---------------------------------------------------------------- maschere
+def _portable_scene(v) -> bool:
+    """Scene che hanno senso anche in un altro PC: le 5 scene e gli ingressi IN 1–3 (non i singoli file)."""
+    return 0 <= v < NSCENES or INPUT_BASE <= v < INPUT_BASE + NINPUTS
+
+
 def export_mask(shapes) -> dict:
     r = lambda v: round(v, 1)
     return {
         "app": "lumenmesh", "version": 1, "width": LEGACY_W, "height": LEGACY_H,
         "shapes": [{
             "type": s["type"], "fit": bool(s.get("fit")),
-            "scene": s["scene"] if 0 <= s.get("scene", -1) < NSCENES else -1,
+            "scene": s["scene"] if _portable_scene(s.get("scene", -1)) else -1,
             "pts": [[r(q[0] * LEGACY_W), r(q[1] * LEGACY_H)] for q in s["pts"]],
         } for s in shapes],
     }
@@ -255,7 +278,7 @@ def import_mask(data) -> list:
     for x in arr:
         sc = x.get("scene", -1)
         out.append({"type": x["type"], "fit": bool(x.get("fit")),
-                    "scene": sc if isinstance(sc, int) and 0 <= sc < NSCENES else -1,
+                    "scene": sc if isinstance(sc, int) and _portable_scene(sc) else -1,
                     "pts": [[float(q[0]) / W, float(q[1]) / H] for q in x["pts"]]})
     return out
 

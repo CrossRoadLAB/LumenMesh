@@ -7,7 +7,7 @@
   "Kaleidoscope",
   "Flow"
  ],
- "sub1": "H panel · F fullscreen (in an output) · 1–5 scenes · E edit shapes · Space GO · Ctrl+1…6 output",
+ "sub1": "H panel · F fullscreen (in an output) · 1–5 scenes · 6–8 inputs · E edit shapes · Space GO · Ctrl+1…6 output",
  "go": "▶  GO SYNC",
  "arming": "●  PRE-ROLL…",
  "pause": "❚❚  Pause",
@@ -64,7 +64,7 @@
  "btnMidi": "Enable MIDI",
  "vsync": "VSync on outputs",
  "vsyncHint": "Without VSync every output runs at full rate (recommended with several projectors). Applies to outputs opened after the change.",
- "statHint": "Click a slider name, then move a MIDI knob to assign it. MIDI notes: 35 GO · 36–40 scenes · 48–55 layouts · 60+ media · 24+ select output.",
+ "statHint": "Click a slider name, then move a MIDI knob to assign it. MIDI notes: 35 GO · 36–40 scenes · 41–43 inputs · 48–55 layouts · 60+ media · 24+ select output.",
  "askRemove": "Remove {name} and its shapes?",
  "askReplace": "Replace the shapes of layout {n} on {name} with the file's?",
  "st_ready": "Ready. Switch an output ON and pick the projector's screen.",
@@ -90,5 +90,10 @@
  "st_cc": "Assigned to CC {n}.",
  "st_vsync": "VSync setting saved: switch outputs off and on to apply it.",
  "st_arm": "Pre-roll: every video is moving to its first frame…",
- "st_go": "GO: all outputs started together."
+ "st_go": "GO: all outputs started together.",
+ "vinL": "Video inputs (IN 1–3)",
+ "vinHint": "Each input is a clip you can put on any output or shape (keys 6–8, MIDI notes 41–43). Change the clip here and it changes everywhere, always in time with GO SYNC.",
+ "vinEmpty": "— empty —",
+ "vinPick": "Choose a file for {inp}…",
+ "st_vin": "{inp} → {file}"
 }

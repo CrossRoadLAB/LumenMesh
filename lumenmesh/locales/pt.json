@@ -7,7 +7,7 @@
   "Caleidoscópio",
   "Fluxo"
  ],
- "sub1": "H painel · F ecrã inteiro (numa saída) · 1–5 cenas · E editar formas · Espaço GO · Ctrl+1…6 saída",
+ "sub1": "H painel · F ecrã inteiro (numa saída) · 1–5 cenas · 6–8 entradas · E editar formas · Espaço GO · Ctrl+1…6 saída",
  "go": "▶  GO SYNC",
  "arming": "●  PRE-ROLL…",
  "pause": "❚❚  Pausa",
@@ -64,7 +64,7 @@
  "btnMidi": "Ativar MIDI",
  "vsync": "VSync nas saídas",
  "vsyncHint": "Sem VSync todas as saídas correm à velocidade máxima (recomendado com vários projetores). Aplica-se às saídas abertas depois da alteração.",
- "statHint": "Clique no nome de um cursor e mova um botão MIDI para o atribuir. Notas MIDI: 35 GO · 36–40 cenas · 48–55 layouts · 60+ mídia · 24+ selecionar saída.",
+ "statHint": "Clique no nome de um cursor e mova um botão MIDI para o atribuir. Notas MIDI: 35 GO · 36–40 cenas · 41–43 entradas · 48–55 layouts · 60+ mídia · 24+ selecionar saída.",
  "askRemove": "Remover {name} e as suas formas?",
  "askReplace": "Substituir as formas do layout {n} de {name} pelas do ficheiro?",
  "st_ready": "Pronto. Ligue uma saída (ON) e escolha o ecrã do projetor.",
@@ -90,5 +90,10 @@
  "st_cc": "Atribuído ao CC {n}.",
  "st_vsync": "Definição VSync guardada: desligue e volte a ligar as saídas para aplicar.",
  "st_arm": "Pre-roll: todos os vídeos vão para o primeiro frame…",
- "st_go": "GO: todas as saídas arrancaram juntas."
+ "st_go": "GO: todas as saídas arrancaram juntas.",
+ "vinL": "Entradas de vídeo (IN 1–3)",
+ "vinHint": "Cada entrada é um clip que pode pôr em qualquer saída ou forma (teclas 6–8, notas MIDI 41–43). Mude o clip aqui e muda em todo o lado, sempre a tempo com o GO SYNC.",
+ "vinEmpty": "— vazio —",
+ "vinPick": "Escolher um ficheiro para {inp}…",
+ "st_vin": "{inp} → {file}"
 }
