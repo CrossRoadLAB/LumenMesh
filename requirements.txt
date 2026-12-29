@@ -3,5 +3,6 @@ moderngl>=5.10
 av>=12
 numpy>=1.24
 sounddevice>=0.4
+certifi>=2024.2.2
 # MIDI: su Windows funziona già senza pacchetti extra (winmm).
 # Su macOS/Linux installa anche:  mido  python-rtmidi

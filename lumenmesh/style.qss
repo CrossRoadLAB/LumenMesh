@@ -63,3 +63,11 @@ QMessageBox QLabel { color: #e9e7f2; }
 
 #inlab { color: #ff5c93; font-weight: 700; }
 QPushButton#inbtn { text-align: left; padding-left: 10px; }
+
+#upd { background: #12141d; }
+#updtitle { font-size: 17px; font-weight: 700; }
+#updnotes { background: #0c0d14; border: 1px solid #262a3a; border-radius: 8px; padding: 8px; }
+QProgressBar { background: #262a3a; border: none; border-radius: 3px; }
+QProgressBar::chunk { background: #5ff0d2; border-radius: 3px; }
+QPushButton#mini2 { background: transparent; border: none; color: #8b8fa6; padding: 6px 2px; }
+QPushButton#mini2:hover { color: #e9e7f2; }

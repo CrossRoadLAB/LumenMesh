@@ -6,3 +6,4 @@ dist/
 *.zip
 .DS_Store
 Thumbs.db
+lumenmesh/build.json

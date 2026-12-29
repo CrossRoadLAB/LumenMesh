@@ -2,6 +2,36 @@
 
 All notable changes to LumenMesh. Each release section is used as the text of the GitHub release.
 
+## [1.2.0] - 2026-12-30
+
+### 🇬🇧 English
+
+**New: Windows installer**
+- `LumenMesh-Setup-windows-x64.exe` installs LumenMesh like a regular program: Start menu entry, optional desktop icon, uninstaller, 7 languages. No administrator rights needed.
+- The single portable `.exe` is still available, now called `LumenMesh-portable-windows-x64.exe`.
+
+**New: automatic updates**
+- At every start LumenMesh checks whether a new version is out and shows a window with what's new. You can update, close it and decide later, or skip that version.
+- **Light updates** download only the parts that changed (usually under 1 MB) instead of the whole program. Full updates are used only when the compiled engine changes: the installer runs by itself, the portable `.exe` is replaced, on macOS the new `.dmg` opens.
+- **Check for updates** button and an option to turn the automatic check off, in the new *Updates* section of the panel.
+- If a downloaded update doesn't start, LumenMesh goes back to the previous working version by itself.
+
+**Note:** this is the first version with updates built in. Install it once by hand; from here on LumenMesh updates itself.
+
+### 🇮🇹 Italiano
+
+**Novità: installer per Windows**
+- `LumenMesh-Setup-windows-x64.exe` installa LumenMesh come un normale programma: voce nel menu Start, icona sul desktop facoltativa, disinstallazione, 7 lingue. Non servono permessi di amministratore.
+- Resta disponibile anche il singolo `.exe` portatile, ora chiamato `LumenMesh-portable-windows-x64.exe`.
+
+**Novità: aggiornamenti automatici**
+- A ogni avvio LumenMesh controlla se è uscita una versione nuova e mostra una finestra con le novità. Puoi aggiornare, chiuderla e decidere più tardi, oppure saltare quella versione.
+- Gli **aggiornamenti leggeri** scaricano solo le parti cambiate (di solito meno di 1 MB) invece dell'intero programma. L'aggiornamento completo serve solo quando cambia il motore compilato: l'installer parte da solo, l'`.exe` portatile viene sostituito, su macOS si apre il nuovo `.dmg`.
+- Pulsante **Cerca aggiornamenti** e opzione per spegnere il controllo automatico, nella nuova sezione *Aggiornamenti* del pannello.
+- Se un aggiornamento scaricato non parte, LumenMesh torna da solo alla versione precedente funzionante.
+
+**Nota:** è la prima versione con gli aggiornamenti integrati. Installala una volta a mano; da qui in poi LumenMesh si aggiorna da solo.
+
 ## [1.1.0] - 2026-12-28
 
 ### 🇬🇧 English

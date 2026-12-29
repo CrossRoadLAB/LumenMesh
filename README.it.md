@@ -22,6 +22,7 @@
 - **Projection mapping.** Rettangoli, triangoli ed ellissi con angoli liberi. Gli angoli vicini si agganciano e si uniscono, così tra le superfici mappate non restano righe nere. Ogni forma può avere la sua scena e può deformare il visual per adattarlo.
 - **Tre ingressi video.** IN 1, IN 2 e IN 3 contengono ognuno una tua clip e si possono mettere su qualsiasi uscita o dentro qualsiasi forma. Cambi la clip di un ingresso e cambia ovunque, sempre sincronizzata.
 - **Visual inclusi.** Cinque scene GLSL che reagiscono all'audio (Plasma, Tunnel, Anelli, Caleidoscopio, Flusso), più le tue foto e i tuoi video.
+- **Si aggiorna da solo.** Una finestra avvisa quando esce una versione nuova; gli aggiornamenti leggeri scaricano solo le parti cambiate.
 - **Controllo dal vivo.** BPM letti dal microfono, LFO, 8 preset di effetti, 8 layout e MIDI (CC learn e note).
 - **8 lingue:** Italiano, English, Español, Français, Deutsch, Português, 日本語, 中文.
 
@@ -35,14 +36,25 @@ Le versioni pronte sono nella [pagina Releases](../../releases/latest):
 
 | Sistema | File |
 |---|---|
-| Windows 10/11 (64 bit) | `LumenMesh-windows-x64.exe`: un solo file, niente da installare |
-| macOS 11+ Apple Silicon (M1–M4) | `LumenMesh-macos-apple-silicon.dmg` |
+| **Windows 10/11 (64 bit)**, consigliato | `LumenMesh-Setup-windows-x64.exe`: installer con voce nel menu Start, disinstallazione e aggiornamenti automatici |
+| Windows, senza installazione | `LumenMesh-portable-windows-x64.exe`: un solo file da avviare dove vuoi, anche da chiavetta USB |
+| macOS 11+ Apple Silicon (M1 e successivi) | `LumenMesh-macos-apple-silicon.dmg` |
 | macOS 11+ Intel | `LumenMesh-macos-intel.dmg` |
 
-Tutto quello che serve all'app è dentro quel file. Le impostazioni sono salvate a parte (vedi *Struttura del progetto*), quindi puoi sostituire il file con una versione nuova senza perderle.
+Le impostazioni sono salvate a parte (vedi *Struttura del progetto*): aggiornando o reinstallando non perdi mai uscite, layout e preset.
 
-- **Windows:** il `.exe` si scompatta a ogni avvio, quindi ci mette qualche secondo ad aprirsi (il logo compare subito). Windows SmartScreen può avvisare che l'editore è sconosciuto: fai clic su **Ulteriori informazioni › Esegui comunque**.
+- **Installer Windows:** installa nella tua cartella utente, senza permessi di amministratore. Windows SmartScreen può avvisare che l'editore è sconosciuto: fai clic su **Ulteriori informazioni › Esegui comunque**.
+- **Windows portatile:** il `.exe` si scompatta a ogni avvio, quindi ci mette qualche secondo ad aprirsi (il logo compare subito).
 - **macOS:** apri il `.dmg` e trascina **LumenMesh** in **Applicazioni**. L'app non è notarizzata da Apple: se la prima volta macOS la blocca, vai in **Impostazioni di Sistema › Privacy e sicurezza** e fai clic su **Apri comunque**, oppure esegui `xattr -dr com.apple.quarantine /Applications/LumenMesh.app` nel Terminale.
+
+## Aggiornamenti
+
+A ogni avvio LumenMesh controlla se c'è una versione nuova. Se c'è, una finestra mostra le novità: puoi aggiornare subito, chiuderla e decidere più tardi, oppure saltare quella versione.
+
+- **Aggiornamento leggero:** quando è cambiato solo il codice di LumenMesh, l'app scarica solo le parti nuove (di solito meno di 1 MB) e poi chiede di riavviare. Se non riavvii, la versione nuova viene usata alla prossima apertura.
+- **Aggiornamento completo:** quando è cambiato il motore compilato (Python, Qt o FFmpeg), l'app scarica il programma completo: l'installer parte da solo e riapre LumenMesh, l'`.exe` portatile viene sostituito, su macOS si apre il nuovo `.dmg`.
+- **Cerca aggiornamenti** nel pannello controlla quando vuoi; il controllo automatico si spegne con la casella accanto.
+- Se un aggiornamento scaricato non parte, LumenMesh torna da solo alla versione precedente funzionante.
 
 ## Avvio dai sorgenti
 
@@ -52,21 +64,25 @@ Serve Python 3.10–3.13.
 - **macOS:** doppio clic su `start_mac.command`.
 - **Qualsiasi sistema:** `pip install -r requirements.txt`, poi `python run.py`. Su macOS/Linux, per il MIDI, esegui anche `pip install mido python-rtmidi`.
 
+Gli aggiornamenti automatici funzionano solo nelle versioni compilate; dai sorgenti *Cerca aggiornamenti* apre la pagina delle release.
+
 ## Compilare l'app da soli
 
 | Sistema | Script | Risultato |
 |---|---|---|
-| Windows | `build_exe.bat` (prima avvia una volta `start.bat`) | `dist\LumenMesh.exe` (file unico) |
+| Windows | `build_exe.bat` (prima avvia una volta `start.bat`) | `dist\LumenMesh-Setup-windows-x64.exe` (installer, serve [Inno Setup](https://jrsoftware.org/isdl.php)) e `dist\LumenMesh-portable-windows-x64.exe` |
 | macOS | `build_mac.command` | `dist/LumenMesh.app` e `dist/LumenMesh.dmg` |
 
-Entrambi usano la stessa configurazione PyInstaller, `LumenMesh.spec`. Imposta `LUMEN_ONEDIR=1` prima della build per avere una cartella invece del file unico (avvio più rapido, comodo per il debug). Se macOS dice che un file `.command` non si può aprire, esegui una volta `chmod +x *.command` nel Terminale.
+Entrambi usano la stessa configurazione PyInstaller, `LumenMesh.spec`; l'installer è descritto in `packaging/LumenMesh.iss`. Se macOS dice che un file `.command` non si può aprire, esegui una volta `chmod +x *.command` nel Terminale.
 
-**Build automatiche:** il [workflow Build](.github/workflows/build.yml) compila Windows e macOS (Apple Silicon e Intel) a ogni push su `main`. I file si scaricano dagli *Artifacts* dell'esecuzione (lì GitHub li mette dentro uno zip). Se pubblichi un tag di versione, viene creata una release con il `.exe` e i due `.dmg` allegati direttamente:
+**Build automatiche:** il [workflow Build](.github/workflows/build.yml) compila installer, `.exe` portatile e i due `.dmg` a ogni push su `main` (si scaricano dagli *Artifacts* dell'esecuzione). Se pubblichi un tag di versione, viene creata una release con tutti i file, più `LumenMesh-app.zip` e `update.json` per gli aggiornamenti automatici:
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
+
+**Come sono fatti gli aggiornamenti:** nel motore viene compilato solo il launcher (`run.py`); il codice di LumenMesh è una normale cartella che gli aggiornamenti leggeri possono sostituire. `packaging/build_info.py` assegna a ogni build un *runtime id* calcolato da `requirements.txt`, `run.py`, `LumenMesh.spec` e `packaging/runtime.txt`: release con lo stesso id si aggiornano in modo leggero, un id diverso richiede l'aggiornamento completo. Cambia il numero in `packaging/runtime.txt` per forzare l'aggiornamento completo.
 
 ## Come si usa
 
@@ -132,8 +148,11 @@ lumenmesh/          pacchetto dell'applicazione
   engine.py         stato di ogni frame: audio, BPM, LFO
   audio.py, midi.py ingressi
   model.py          impostazioni, forme, import/export maschere
+  updater.py, update_ui.py  aggiornamenti automatici
   locales/          traduzioni (un JSON per lingua)
+run.py              launcher (sceglie l'aggiornamento più recente)
 LumenMesh.spec      configurazione di build PyInstaller
+packaging/          installer Windows, icone, info di build, script di release
 .github/workflows/  build automatiche per Windows e macOS
 ```
 

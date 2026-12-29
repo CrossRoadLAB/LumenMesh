@@ -138,6 +138,8 @@ class State:
         self.lang = "it"
         self.snap = True
         self.vsync = False
+        self.auto_update = True
+        self.skip_version = ""
         self.win_geom = ""         # geometria finestra principale (base64 Qt)
         self.win_mode = "normal"   # normal | max | full
         self.panel = True
@@ -203,6 +205,8 @@ class State:
             self.lang = d.get("lang") if d.get("lang") in i18n.LANGS else "en"
             self.snap = bool(d.get("snap", True))
             self.vsync = bool(d.get("vsync", False))
+            self.auto_update = bool(d.get("auto_update", True))
+            self.skip_version = str(d.get("skip_version", ""))
             self.win_geom = str(d.get("win_geom", ""))
             self.win_mode = d.get("win_mode") if d.get("win_mode") in ("normal", "max", "full") else "normal"
             self.panel = bool(d.get("panel", True))
@@ -221,7 +225,7 @@ class State:
             "lfo_depth": self.lfo_depth, "presets": self.presets, "active_preset": self.active_preset,
             "active_layout": self.active_layout, "outputs": [o.to_dict() for o in self.outputs],
             "selected": self.selected, "media": self.media, "next_media_id": self.next_media_id,
-            "lang": self.lang, "snap": self.snap, "vsync": self.vsync,
+            "lang": self.lang, "snap": self.snap, "vsync": self.vsync, "auto_update": self.auto_update, "skip_version": self.skip_version,
             "win_geom": self.win_geom, "win_mode": self.win_mode, "panel": self.panel,
             "midi_map": {str(k): v for k, v in self.midi_map.items()},
             "inputs": self.inputs,

@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import threading
 import time
 
 from PySide6.QtCore import QByteArray, QCoreApplication, QEvent, QPointF, Qt, QTimer
@@ -17,7 +18,8 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QFileDialog, 
                                QPushButton, QScrollArea, QSizePolicy, QSlider, QSplashScreen,
                                QVBoxLayout, QWidget, QLineEdit, QAbstractSpinBox)
 
-from . import __version__, i18n
+from . import __version__, i18n, updater
+from .update_ui import UpdateChecker
 from .engine import Engine
 from .media import Library, Transport
 from .midi import MidiIn
@@ -76,6 +78,10 @@ class Main(QMainWindow):
         QGuiApplication.instance().screenRemoved.connect(lambda *_: self.refresh_screens())
         QApplication.instance().installEventFilter(self)
         self.status(self.T("st_ready"), 6)
+        self.updates = UpdateChecker(self)
+        threading.Thread(target=updater.cleanup, daemon=True).start()
+        if self.state.auto_update:
+            QTimer.singleShot(3000, lambda: self.updates.check(manual=False))
 
     # ================================================================ UI
     def reg(self, fn, key):
@@ -400,6 +406,20 @@ class Main(QMainWindow):
         P.addWidget(self.vsync_cb)
         P.addWidget(self._hint("vsyncHint"))
         P.addWidget(self._hint("statHint"))
+
+        # aggiornamenti
+        P.addSpacing(6)
+        P.addWidget(self._hdr("updL"))
+        self.ver_lbl = QLabel()
+        self.ver_lbl.setObjectName("lab")
+        P.addWidget(self.ver_lbl)
+        self.auto_upd_cb = QCheckBox()
+        self.auto_upd_cb.setFocusPolicy(Qt.NoFocus)
+        self.auto_upd_cb.setChecked(self.state.auto_update)
+        self.auto_upd_cb.toggled.connect(self.set_auto_update)
+        self.reg(self.auto_upd_cb.setText, "updAuto")
+        P.addWidget(self.auto_upd_cb)
+        P.addWidget(self._btn("updCheck", lambda: self.updates.check(manual=True)))
         P.addStretch(1)
 
     def _slider_row(self, p):
@@ -478,6 +498,9 @@ class Main(QMainWindow):
             self.lfo_t.addItem(self.T(key), k)
         self.lfo_t.setCurrentIndex(max(0, self.lfo_t.findData(self.state.lfo_target)))
         self.lfo_t.blockSignals(False)
+        if hasattr(self, "ver_lbl"):
+            kind = updater.install_kind()
+            self.ver_lbl.setText(self.T("updVersion", v=__version__) + ("" if kind == "source" else f" · {self.T('kind_' + kind)}"))
         self.refresh_all()
 
     def set_lang(self, i):
@@ -1137,6 +1160,22 @@ class Main(QMainWindow):
                     self.set_scene(MEDIA_BASE + ok[d1 - 60]["id"])
             elif 24 <= d1 < 24 + len(self.state.outputs):
                 self.select_output(self.state.outputs[d1 - 24])
+
+    def set_auto_update(self, v):
+        self.state.auto_update = v
+        self.dirty()
+
+    def info_box(self, text):
+        box = QMessageBox(self)
+        box.setWindowTitle("LumenMesh")
+        box.setText(text)
+        box.setIcon(QMessageBox.NoIcon)
+        box.exec()
+
+    def quit_for_update(self):
+        """Chiude tutto per lasciare spazio all'aggiornamento (o al riavvio)."""
+        self.close()
+        QApplication.instance().quit()
 
     def set_vsync(self, v):
         self.state.vsync = v

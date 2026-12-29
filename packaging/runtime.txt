@@ -1,0 +1,4 @@
+# Change this number to force a full update (installer / new app) for everyone,
+# for example when the app starts using a Python module that the compiled engine
+# does not include yet.
+1

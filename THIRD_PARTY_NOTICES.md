@@ -20,6 +20,10 @@ It uses the following third-party components, each under its own license.
 | NumPy | BSD-3-Clause | https://numpy.org |
 | python-sounddevice | MIT | https://github.com/spatialaudio/python-sounddevice |
 | PortAudio (bundled inside sounddevice) | MIT | https://www.portaudio.com |
+| certifi (CA certificates for update downloads) | MPL-2.0 | https://github.com/certifi/python-certifi |
+
+The Windows installer is made with Inno Setup (https://jrsoftware.org/isinfo.php), whose
+license allows free use for creating installers.
 
 Optional, macOS/Linux MIDI only: mido (MIT), python-rtmidi (MIT).
 

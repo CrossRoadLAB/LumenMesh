@@ -22,6 +22,7 @@
 - **Projection mapping.** Rectangles, triangles and ellipses with free corners. Nearby corners snap and merge, so mapped surfaces have no black seams. Each shape can show its own scene and can stretch the visual to fit.
 - **Three video inputs.** IN 1, IN 2 and IN 3 each hold one of your clips and can go on any output or inside any shape. Swap the clip of an input and it changes everywhere, still in sync.
 - **Built-in visuals.** Five audio-reactive GLSL scenes (Plasma, Tunnel, Rings, Kaleidoscope, Flow) plus your own photos and videos.
+- **Updates itself.** A window tells you when a new version is out; light updates download only the parts that changed.
 - **Live control.** BPM detection from the microphone, an LFO, 8 effect presets, 8 layouts and MIDI (CC learn and notes).
 - **8 languages:** Italiano, English, Español, Français, Deutsch, Português, 日本語, 中文.
 
@@ -35,14 +36,25 @@ Ready-made builds are on the [Releases page](../../releases/latest):
 
 | System | File |
 |---|---|
-| Windows 10/11 (64-bit) | `LumenMesh-windows-x64.exe`: a single file, nothing to install |
-| macOS 11+ Apple Silicon (M1–M4) | `LumenMesh-macos-apple-silicon.dmg` |
+| **Windows 10/11 (64-bit)**, recommended | `LumenMesh-Setup-windows-x64.exe`: installer with Start menu entry, uninstaller and automatic updates |
+| Windows, no installation | `LumenMesh-portable-windows-x64.exe`: a single file you can run from anywhere, also from a USB stick |
+| macOS 11+ Apple Silicon (M1 and newer) | `LumenMesh-macos-apple-silicon.dmg` |
 | macOS 11+ Intel | `LumenMesh-macos-intel.dmg` |
 
-Everything the app needs is inside that one file. Your settings are saved separately (see *Project layout*), so you can replace the file with a newer version without losing them.
+Your settings are saved separately (see *Project layout*), so updating or reinstalling never loses outputs, layouts and presets.
 
-- **Windows:** the `.exe` unpacks itself at every start, so it takes a few seconds to open (the logo appears right away). Windows SmartScreen may warn about an unknown publisher: click **More info › Run anyway**.
+- **Windows installer:** installs in your user folder, without administrator rights. Windows SmartScreen may warn about an unknown publisher: click **More info › Run anyway**.
+- **Windows portable:** the `.exe` unpacks itself at every start, so it takes a few seconds to open (the logo appears right away).
 - **macOS:** open the `.dmg` and drag **LumenMesh** into **Applications**. The app is not notarized by Apple: if macOS blocks it the first time, go to **System Settings › Privacy & Security** and click **Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/LumenMesh.app` in Terminal.
+
+## Updates
+
+LumenMesh checks for a new version every time it starts. When there is one, a window shows what's new; you can update right away, close it and decide later, or skip that version.
+
+- **Light update:** when only the LumenMesh code changed, the app downloads just the new parts (usually under 1 MB), then asks to restart. If you don't restart, the new version is used the next time you open LumenMesh.
+- **Full update:** when the compiled engine changed (Python, Qt or FFmpeg), the app downloads the complete program: the installer runs by itself and reopens LumenMesh, the portable `.exe` is replaced, on macOS the new `.dmg` opens.
+- **Check for updates** in the panel looks for a new version at any time; the automatic check can be turned off with the box next to it.
+- If a downloaded update doesn't start, LumenMesh goes back to the previous working version by itself.
 
 ## Run from source
 
@@ -52,21 +64,25 @@ Requires Python 3.10–3.13.
 - **macOS:** double-click `start_mac.command`.
 - **Any system:** `pip install -r requirements.txt`, then `python run.py`. On macOS/Linux also run `pip install mido python-rtmidi` for MIDI.
 
+Automatic updates work only in the compiled versions; from source, *Check for updates* opens the releases page.
+
 ## Build the app yourself
 
 | System | Script | Output |
 |---|---|---|
-| Windows | `build_exe.bat` (run `start.bat` once first) | `dist\LumenMesh.exe` (single file) |
+| Windows | `build_exe.bat` (run `start.bat` once first) | `dist\LumenMesh-Setup-windows-x64.exe` (installer, needs [Inno Setup](https://jrsoftware.org/isdl.php)) and `dist\LumenMesh-portable-windows-x64.exe` |
 | macOS | `build_mac.command` | `dist/LumenMesh.app` and `dist/LumenMesh.dmg` |
 
-Both scripts use the same PyInstaller configuration, `LumenMesh.spec`. Set `LUMEN_ONEDIR=1` before building to get a folder instead of a single file (faster start, handy for debugging). If macOS says a `.command` file can't be opened, run `chmod +x *.command` once in Terminal.
+Both scripts use the same PyInstaller configuration, `LumenMesh.spec`; the installer is described in `packaging/LumenMesh.iss`. If macOS says a `.command` file can't be opened, run `chmod +x *.command` once in Terminal.
 
-**Automatic builds:** the [Build workflow](.github/workflows/build.yml) builds Windows and macOS (Apple Silicon and Intel) on every push to `main`. The files can be downloaded from the run's *Artifacts* (GitHub wraps each one in a zip there). Pushing a version tag publishes a release with the `.exe` and the two `.dmg` files attached directly:
+**Automatic builds:** the [Build workflow](.github/workflows/build.yml) builds the installer, the portable `.exe` and both `.dmg` on every push to `main` (download them from the run's *Artifacts*). Pushing a version tag publishes a release with all the files, plus `LumenMesh-app.zip` and `update.json` for the automatic updates:
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
+
+**How updates are built:** only the launcher (`run.py`) is compiled into the engine; the LumenMesh code ships as a normal folder that light updates can replace. `packaging/build_info.py` gives every build a *runtime id* computed from `requirements.txt`, `run.py`, `LumenMesh.spec` and `packaging/runtime.txt`: releases with the same id update lightly, a different id means a full update. Change the number in `packaging/runtime.txt` to force a full update.
 
 ## Using it
 
@@ -132,8 +148,11 @@ lumenmesh/          application package
   engine.py         per-frame state: audio, BPM, LFO
   audio.py, midi.py inputs
   model.py          settings, shapes, mask import/export
+  updater.py, update_ui.py  automatic updates
   locales/          translations (one JSON per language)
+run.py              launcher (picks the newest installed update)
 LumenMesh.spec      PyInstaller build configuration
+packaging/          Windows installer, icons, build info, release script
 .github/workflows/  automatic Windows and macOS builds
 ```
 
